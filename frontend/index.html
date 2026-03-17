@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login App Frontend</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { margin: 5px 0; }
+    pre { background: #f3f3f3; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Login App Frontend</h1>
+
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username" />
+  <input type="password" id="password" placeholder="Password" />
+  <button onclick="login()">Login</button>
+
+  <h2>Token</h2>
+  <pre id="tokenDisplay">No token yet</pre>
+
+  <h2>Actions</h2>
+  <button onclick="getResource()">Access Resource</button>
+  <button onclick="deleteResource()">Delete Resource</button>
+
+  <h2>Response</h2>
+  <pre id="responseDisplay">No response yet</pre>
+
+<script>
+let token = "";
+function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+fetch("http://127.0.0.1:5000/login", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ username, password })
+})
+  .then(res => res.json())
+  .then(data => {
+    if(data.token) {
+      token = data.token;
+      document.getElementById("tokenDisplay").innerText = token;
+      document.getElementById("responseDisplay").innerText = "Login successful!";
+    } else {
+      document.getElementById("responseDisplay").innerText = "Error: " + JSON.stringify(data);
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    document.getElementById("responseDisplay").innerText = "Network or server error: " + err;
+  });
+}
+</script>
+
+</body>
+</html>
